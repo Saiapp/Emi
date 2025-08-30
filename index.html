@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Interest Calculator & EMI Calculator Online | Simple & Compound Interest</title>
+    
+    <!-- Google AdSense Script - Replace YOUR_ADSENSE_ID with your actual AdSense Publisher ID -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-YOUR_ADSENSE_ID" crossorigin="anonymous"></script>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Free online Interest Calculator and EMI Calculator. Calculate Simple Interest, Compound Interest, and Monthly EMI payments instantly. Best tool for loan planning, investment calculations, and financial planning in 2025.">
+    <meta name="keywords" content="interest calculator, EMI calculator, loan calculator, compound interest calculator, simple interest calculator, financial calculator, loan EMI, interest rate calculator, investment calculator, monthly EMI calculator, free calculator, online calculator">
+    <meta name="author" content="Interest Calculator Pro">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+    <meta name="revisit-after" content="7 days">
+    
+    <!-- Open Graph Tags (for social media sharing) -->
+    <meta property="og:title" content="Free Interest Calculator & EMI Calculator Online">
+    <meta property="og:description" content="Calculate Simple Interest, Compound Interest, and Monthly EMI payments instantly. Free online financial calculator tool.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://yourdomain.com/calculator-preview.jpg">
+    <meta property="og:url" content="https://yourdomain.com">
+    
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Interest Calculator & EMI Calculator Online">
+    <meta name="twitter:description" content="Calculate Simple Interest, Compound Interest, and Monthly EMI payments instantly. Free online financial calculator tool.">
+    <meta name="twitter:image" content="https://yourdomain.com/calculator-preview.jpg">
+    
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Interest & EMI Calculator",
+        "description": "Free online calculator for Simple Interest, Compound Interest, and EMI calculations",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web Browser",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "author": {
+            "@type": "Organization",
+            "name": "Interest Calculator Pro"
+        }
+    }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            padding-top: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+        }
+
+        .toggle-container {
+            display: flex;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 25px;
+        }
+
+        .toggle-button {
+            flex: 1;
+            padding: 12px 8px;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .toggle-button.active {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .input-container {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #fafafa;
+            color: #333;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .calculate-button {
+            width: 100%;
+            padding: 16px;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            letter-spacing: 1px;
+        }
+
+        .calculate-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .result-container {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .result-amount {
+            font-size: 32px;
+            font-weight: 800;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .result-details {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        .formula-container {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 4px solid #667eea;
+            text-align: left;
+        }
+
+        .formula-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .formula-text {
+            font-size: 12px;
+            font-family: 'Courier New', monospace;
+            color: #764ba2;
+            line-height: 1.5;
+            white-space: pre-line;
+        }
+
+        .placeholder-text {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .ad-container {
+            background: white;
+            border-radius: 10px;
+            padding: 10px;
+            margin: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .ad-label {
+            font-size: 10px;
+            color: #999;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .info-box {
+            background: #e8f4fd;
+            border: 1px solid #b3d9f7;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 8px;
+            font-size: 13px;
+            color: #1565c0;
+            line-height: 1.4;
+        }
+
+        .info-box h4 {
+            margin: 0 0 5px 0;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 480px) {
+            .toggle-button {
+                font-size: 11px;
+                padding: 10px 6px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .result-amount {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header with SEO optimized content -->
+        <header>
+            <div class="header">
+                <h1> Free Interest & EMI Calculator Online</h1>
+                <p>Calculate Simple Interest, Compound Interest & Monthly EMI - 100% Free Tool</p>
+            </div>
+        </header>
+
+        <!-- Top Banner Ad -->
+        <div class="ad-container">
+            <div class="ad-label">Advertisement</div>
+            <!-- AdSense Banner Ad - Replace with your ad unit ID -->
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-YOUR_ADSENSE_ID"
+                 data-ad-slot="YOUR_AD_UNIT_ID_1"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+        </div>
+
+        <div class="toggle-container">
+            <button class="toggle-button active" id="simple-btn" onclick="switchCalculator('simple')">
+                Simple Interest
+            </button>
+            <button class="toggle-button" id="compound-btn" onclick="switchCalculator('compound')">
+                Compound Interest
+            </button>
+            <button class="toggle-button" id="emi-btn" onclick="switchCalculator('emi')">
+                EMI Calculator
+            </button>
+        </div>
+
+        <!-- Information Box -->
+        <div class="info-box" id="info-box">
+            <h4> Simple Interest</h4>
+            <p>Simple interest is calculated only on the original amount (principal). The interest earned doesn't earn more interest. Example: 1000 at 10% for 1 year = 100 interest.</p>
+        </div>
+
+        <div class="input-container">
+            <div class="input-group">
+                <label for="principal" id="principal-label">Principal Amount</label>
+                <input type="number" id="principal" placeholder="Enter principal amount" step="0.01">
+                <div class="info-box" style="margin-top: 5px; font-size: 12px; background: #f0f8ff; border: 1px solid #d0e7ff; color: #0066cc;">
+                     <strong>Principal:</strong> <span id="principal-info">The initial amount of money you invest or borrow.</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="rate">Annual Interest Rate (%)</label>
+                <input type="number" id="rate" placeholder="Enter interest rate" step="0.01">
+                <div class="info-box" style="margin-top: 5px; font-size: 12px; background: #f0f8ff; border: 1px solid #d0e7ff; color: #0066cc;">
+                     <strong>Interest Rate:</strong> The percentage charged per year. For example, 5% means you pay or earn 5% of the principal annually.
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="time" id="time-label">Time Period (Years)</label>
+                <input type="number" id="time" placeholder="Enter time in years" step="0.1">
+                <div class="info-box" style="margin-top: 5px; font-size: 12px; background: #f0f8ff; border: 1px solid #d0e7ff; color: #0066cc;">
+                     <strong>Time Period:</strong> <span id="time-info">How long the money is invested or borrowed (in years). You can use decimals like 1.5 for 18 months.</span>
+                </div>
+            </div>
+
+            <div class="input-group" id="frequency-group" style="display: none;">
+                <label for="frequency">Compound Frequency (per year)</label>
+                <select id="frequency">
+                    <option value="1">Annually (1)</option>
+                    <option value="2">Semi-annually (2)</option>
+                    <option value="4" selected>Quarterly (4)</option>
+                    <option value="12">Monthly (12)</option>
+                    <option value="365">Daily (365)</option>
+                </select>
+                <div class="info-box" style="margin-top: 5px; font-size: 12px; background: #f0f8ff; border: 1px solid #d0e7ff; color: #0066cc;">
+                     <strong>Frequency:</strong> How often interest is calculated and added to your principal. More frequent = higher returns.
+                </div>
+            </div>
+        </div>
+
+        <button class="calculate-button" id="calculate-btn" onclick="calculate()">
+            CALCULATE INTEREST
+        </button>
+
+        <!-- Middle Ad -->
+        <div class="ad-container">
+            <div class="ad-label">Advertisement</div>
+            <!-- AdSense Square/Rectangle Ad -->
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-YOUR_ADSENSE_ID"
+                 data-ad-slot="YOUR_AD_UNIT_ID_2"
+                 data-ad-format="rectangle"></ins>
+        </div>
+
+        <div class="result-container" id="result-container">
+            <div class="placeholder-text">Enter values above to calculate interest</div>
+        </div>
+
+        <!-- Bottom Banner Ad -->
+        <div class="ad-container">
+            <div class="ad-label">Advertisement</div>
+            <!-- AdSense Bottom Banner Ad -->
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-YOUR_ADSENSE_ID"
+                 data-ad-slot="YOUR_AD_UNIT_ID_3"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+        </div>
+
+        <!-- SEO Content Section -->
+        <section style="background: rgba(255,255,255,0.1); border-radius: 10px; padding: 20px; margin: 20px 0; text-align: left;">
+            <h2 style="color: white; font-size: 20px; margin-bottom: 15px;"> How to Use This Interest Calculator</h2>
+            <div style="color: rgba(255,255,255,0.9); font-size: 14px; line-height: 1.6;">
+                <p><strong>Simple Interest:</strong> Calculate interest earned on investments or paid on loans without compounding.</p>
+                <p><strong>Compound Interest:</strong> Calculate returns with reinvested earnings - ideal for long-term investments.</p>
+                <p><strong>EMI Calculator:</strong> Find your monthly loan payment amount for home loans, car loans, or personal loans.</p>
+            </div>
+        </section>
+
+        <!-- FAQ Section for SEO -->
+        <section style="background: rgba(255,255,255,0.1); border-radius: 10px; padding: 20px; margin: 20px 0;">
+            <h2 style="color: white; font-size: 20px; margin-bottom: 15px;"> Frequently Asked Questions</h2>
+            <div style="color: rgba(255,255,255,0.9); font-size: 14px; line-height: 1.6; text-align: left;">
+                <h3 style="color: white; font-size: 16px; margin: 10px 0 5px 0;">What is EMI?</h3>
+                <p>EMI (Equated Monthly Installment) is the fixed monthly payment for a loan including principal and interest.</p>
+                
+                <h3 style="color: white; font-size: 16px; margin: 15px 0 5px 0;">How is compound interest different?</h3>
+                <p>Compound interest earns interest on both principal and previously earned interest, leading to exponential growth.</p>
+                
+                <h3 style="color: white; font-size: 16px; margin: 15px 0 5px 0;">Is this calculator accurate?</h3>
+                <p>Yes, our calculator uses standard financial formulas used by banks and financial institutions worldwide.</p>
+            </div>
+        </section>
+
+        <!-- Footer with more SEO content -->
+        <footer style="background: rgba(255,255,255,0.1); border-radius: 10px; padding: 20px; margin-top: 20px;">
+            <h2 style="color: white; font-size: 18px; margin-bottom: 10px; text-align: center;"> About This Financial Calculator</h2>
+            <p style="color: rgba(255,255,255,0.8); font-size: 13px; line-height: 1.5; text-align: center;">
+                This free online interest and EMI calculator helps you make informed financial decisions. Calculate loan payments, 
+                investment returns, and interest earnings with our easy-to-use tool. Perfect for students, professionals, and anyone 
+                planning their finances. Used by thousands of users for home loans, car loans, personal loans, and investment planning. 
+                Get instant results with accurate calculations based on proven financial formulas.
+            </p>
+            <div style="text-align: center; margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.2);">
+                <p style="color: rgba(255,255,255,0.7); font-size: 12px;">
+                    Keywords: Interest Calculator, EMI Calculator, Loan Calculator, Simple Interest, Compound Interest, 
+                    Financial Planning, Investment Calculator, Monthly Payment Calculator
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize AdSense ads after page loads
+        window.addEventListener('load', function() {
+            if (typeof adsbygoogle !== 'undefined') {
+                (adsbygoogle = window.adsbygoogle || []).push({});
+                (adsbygoogle = window.adsbygoogle || []).push({});
+                (adsbygoogle = window.adsbygoogle || []).push({});
+            }
+        });
+
+        let currentCalculator = 'simple';
+
+        function switchCalculator(type) {
+            currentCalculator = type;
+            
+            // Update button states
+            document.querySelectorAll('.toggle-button').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(type + '-btn').classList.add('active');
+            
+            // Update labels and placeholders
+            const principalLabel = document.getElementById('principal-label');
+            const timeLabel = document.getElementById('time-label');
+            const principalInput = document.getElementById('principal');
+            const timeInput = document.getElementById('time');
+            const calculateBtn = document.getElementById('calculate-btn');
+            const frequencyGroup = document.getElementById('frequency-group');
+            const infoBox = document.getElementById('info-box');
+            const principalInfo = document.getElementById('principal-info');
+            const timeInfo = document.getElementById('time-info');
+            
+            if (type === 'simple') {
+                principalLabel.textContent = 'Principal Amount';
+                timeLabel.textContent = 'Time Period (Years)';
+                principalInput.placeholder = 'Enter principal amount';
+                timeInput.placeholder = 'Enter time in years';
+                calculateBtn.textContent = 'CALCULATE INTEREST';
+                frequencyGroup.style.display = 'none';
+                
+                infoBox.innerHTML = '<h4> Simple Interest</h4><p>Simple interest is calculated only on the original amount (principal). The interest earned does not earn more interest. Example: 1000 at 10% for 1 year = 100 interest.</p>';
+                principalInfo.textContent = 'The initial amount of money you invest or borrow.';
+                timeInfo.textContent = 'How long the money is invested or borrowed (in years). You can use decimals like 1.5 for 18 months.';
+                
+            } else if (type === 'compound') {
+                principalLabel.textContent = 'Principal Amount';
+                timeLabel.textContent = 'Time Period (Years)';
+                principalInput.placeholder = 'Enter principal amount';
+                timeInput.placeholder = 'Enter time in years';
+                calculateBtn.textContent = 'CALCULATE INTEREST';
+                frequencyGroup.style.display = 'block';
+                
+                infoBox.innerHTML = '<h4> Compound Interest</h4><p>Compound interest earns interest on both principal AND previously earned interest. This creates exponential growth! Example: 1000 at 10% compounded yearly = 110 after year 1, 121 after year 2.</p>';
+                principalInfo.textContent = 'The initial amount you invest. This grows as interest is added.';
+                timeInfo.textContent = 'Investment duration in years. Longer time = more compounding power!';
+                
+            } else if (type === 'emi') {
+                principalLabel.textContent = 'Loan Amount';
+                timeLabel.textContent = 'Loan Tenure (Years)';
+                principalInput.placeholder = 'Enter loan amount';
+                timeInput.placeholder = 'Enter loan tenure in years';
+                calculateBtn.textContent = 'CALCULATE EMI';
+                frequencyGroup.style.display = 'none';
+                
+                infoBox.innerHTML = '<h4> EMI Calculator</h4><p>EMI (Equated Monthly Installment) is your fixed monthly payment for loans. Each payment includes both principal repayment and interest. Example: 100,000 loan at 12% for 1 year = 8,885 monthly EMI.</p>';
+                principalInfo.textContent = 'Total loan amount you want to borrow from the bank or lender.';
+                timeInfo.textContent = 'How long you want to repay the loan (in years). Longer tenure = lower EMI but more total interest.';
+            }
+            
+            // Clear result
+            const resultContainer = document.getElementById('result-container');
+            if (type === 'emi') {
+                resultContainer.innerHTML = '<div class="placeholder-text">Enter loan details to calculate EMI</div>';
+            } else {
+                resultContainer.innerHTML = '<div class="placeholder-text">Enter values above to calculate interest</div>';
+            }
+        }
+
+        function calculateSimpleInterest(p, r, t) {
+            const interest = (p * r * t) / 100;
+            const totalAmount = p + interest;
+            
+            return {
+                interest: interest,
+                totalAmount: totalAmount,
+                formula: `SI = P × R × T / 100\nSI = ${p} × ${r} × ${t} / 100`
+            };
+        }
+
+        function calculateCompoundInterest(p, r, t, n) {
+            const rateDecimal = r / 100;
+            const totalAmount = p * Math.pow((1 + rateDecimal / n), n * t);
+            const interest = totalAmount - p;
+            
+            return {
+                interest: interest,
+                totalAmount: totalAmount,
+                formula: `CI = P(1 + R/n)^(n×t) - P\nCI = ${p}(1 + ${r}/100/${n})^(${n}×${t}) - ${p}`
+            };
+        }
+
+        function calculateEMI(p, r, n) {
+            const monthlyRate = r / 100 / 12;
+            const emi = (p * monthlyRate * Math.pow(1 + monthlyRate, n)) / (Math.pow(1 + monthlyRate, n) - 1);
+            const totalAmount = emi * n;
+            const totalInterest = totalAmount - p;
+            
+            return {
+                emi: emi,
+                totalAmount: totalAmount,
+                totalInterest: totalInterest,
+                formula: `EMI = P × r × (1+r)^n / [(1+r)^n - 1]\nMonthly Rate = ${r}% / 12 = ${(r/12).toFixed(3)}%`
+            };
+        }
+
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(amount);
+        }
+
+        function calculate() {
+            const principal = parseFloat(document.getElementById('principal').value);
+            const rate = parseFloat(document.getElementById('rate').value);
+            const time = parseFloat(document.getElementById('time').value);
+            const frequency = parseFloat(document.getElementById('frequency').value);
+            
+            if (isNaN(principal) || isNaN(rate) || isNaN(time)) {
+                alert('Please enter valid numbers for all fields');
+                return;
+            }
+            
+            let result;
+            if (currentCalculator === 'simple') {
+                result = calculateSimpleInterest(principal, rate, time);
+            } else if (currentCalculator === 'compound') {
+                result = calculateCompoundInterest(principal, rate, time, frequency);
+            } else if (currentCalculator === 'emi') {
+                const months = time * 12;
+                result = calculateEMI(principal, rate, months);
+            }
+            
+            const resultContainer = document.getElementById('result-container');
+            
+            if (currentCalculator === 'emi') {
+                resultContainer.innerHTML = `
+                    <div class="result-title">Monthly EMI</div>
+                    <div class="result-amount">${formatCurrency(result.emi)}</div>
+                    <div class="result-details">
+                        Total Amount: <strong>${formatCurrency(result.totalAmount)}</strong>
+                    </div>
+                    <div class="result-details">
+                        Loan: ${formatCurrency(principal)} | Total Interest: ${formatCurrency(result.totalInterest)}
+                    </div>
+                    <div class="formula-container">
+                        <div class="formula-title">Formula Used:</div>
+                        <div class="formula-text">${result.formula}</div>
+                    </div>
+                `;
+            } else {
+                resultContainer.innerHTML = `
+                    <div class="result-title">
+                        ${currentCalculator === 'simple' ? 'Simple' : 'Compound'} Interest Earned
+                    </div>
+                    <div class="result-amount">${formatCurrency(result.interest)}</div>
+                    <div class="result-details">
+                        Total Amount: <strong>${formatCurrency(result.totalAmount)}</strong>
+                    </div>
+                    <div class="result-details">
+                        Principal: ${formatCurrency(principal)} | Interest: ${formatCurrency(result.interest)}
+                    </div>
+                    <div class="formula-container">
+                        <div class="formula-title">Formula Used:</div>
+                        <div class="formula-text">${result.formula}</div>
+                    </div>
+                `;
+            }
+        }
+
+        // Auto-calculate on input change
+        ['principal', 'rate', 'time', 'frequency'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                const principal = document.getElementById('principal').value;
+                const rate = document.getElementById('rate').value;
+                const time = document.getElementById('time').value;
+                
+                if (principal && rate && time) {
+                    calculate();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
